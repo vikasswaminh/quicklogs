@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: edgeai-backend
+  labels:
+    app: edgeai-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: edgeai-backend
+  template:
+    metadata:
+      labels:
+        app: edgeai-backend
+    spec:
+      containers:
+      - name: backend
+        image: edgeai/telemetry-backend:latest
+        ports:
+        - containerPort: 8080
+        env:
+        - name: DATABASE__URL
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: url
+        - name: JWT__SECRET
+          valueFrom:
+            secretKeyRef:
+              name: jwt-secret
+              key: secret
+        livenessProbe:
+          httpGet:
+            path: /live
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: edgeai-backend
+spec:
+  selector:
+    app: edgeai-backend
+  ports:
+  - port: 8080
+    targetPort: 8080
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: edgeai-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: edgeai-frontend
+  template:
+    metadata:
+      labels:
+        app: edgeai-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: edgeai/telemetry-frontend:latest
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: edgeai-frontend
+spec:
+  selector:
+    app: edgeai-frontend
+  ports:
+  - port: 80
+    targetPort: 80
+  type: ClusterIP

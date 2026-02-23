@@ -1,0 +1,139 @@
+/* EdgeAI Dashboard Theme - From frontend-export */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark theme color system */
+    --background: 216 58% 8%;
+    --foreground: 210 40% 96%;
+
+    --card: 217 45% 12%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 217 45% 12%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 40% 18%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 217 35% 16%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 188 85% 53%;
+    --accent-foreground: 216 58% 8%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 217 30% 20%;
+    --input: 217 30% 20%;
+    --ring: 243 75% 59%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar tokens */
+    --sidebar-background: 217 50% 10%;
+    --sidebar-foreground: 215 20% 65%;
+    --sidebar-primary: 243 75% 59%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 40% 16%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 217 30% 18%;
+    --sidebar-ring: 243 75% 59%;
+
+    /* Custom status colors */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --info: 188 85% 53%;
+    --info-foreground: 216 58% 8%;
+
+    /* Glassmorphism tokens */
+    --glass-bg: 217 45% 12% / 0.6;
+    --glass-border: 217 30% 30% / 0.3;
+    --glow-primary: 243 75% 59% / 0.15;
+    --glow-accent: 188 85% 53% / 0.15;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Lato', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  /* Glassmorphism card styles */
+  .glass-card {
+    @apply bg-card/60 backdrop-blur-xl border border-white/[0.06] rounded-xl shadow-lg;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:bg-card/80 hover:border-white/[0.1] hover:shadow-xl;
+  }
+
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--glow-primary)), 0 0 60px hsl(var(--glow-primary));
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 20px hsl(var(--glow-accent)), 0 0 60px hsl(var(--glow-accent));
+  }
+
+  /* Text gradients */
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+  }
+
+  /* Gradient border */
+  .gradient-border {
+    border-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent))) 1;
+  }
+
+  /* Sidebar width transition */
+  .sidebar-transition {
+    @apply transition-all duration-300 ease-in-out;
+  }
+}
+
+/* Animation keyframes */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes counter-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out;
+}
+
+.animate-counter-up {
+  animation: counter-up 0.5s ease-out;
+}

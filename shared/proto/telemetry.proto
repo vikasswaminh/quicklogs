@@ -1,0 +1,113 @@
+syntax = "proto3";
+
+package telemetry;
+
+// EventSummary is sent from edge to cloud (99% traffic reduction)
+message EventSummary {
+  // 16-byte hash of identity (not plain text for privacy)
+  bytes identity_hash = 1;
+  
+  // Event type as integer code (lookup table)
+  uint32 event_type_id = 2;
+  
+  // Aggregation count
+  uint32 count = 3;
+  
+  // Window timestamps (unix seconds)
+  uint64 window_start = 4;
+  uint64 window_end = 5;
+  
+  // Severity distribution (critical=5, high=4, medium=3, low=2, info=1)
+  map<uint32, uint32> severity_dist = 6;
+  
+  // Baseline anomaly score (0-100)
+  double baseline_score = 7;
+  
+  // Compressed sample events (zstd compressed json)
+  bytes compressed_samples = 8;
+  
+  // Source agent identifier
+  string agent_id = 9;
+  
+  // Agent version for compatibility
+  string agent_version = 10;
+}
+
+// AnomalyEvent is sent when local detection triggers (rare, 1% of traffic)
+message AnomalyEvent {
+  // Original event details
+  bytes identity_hash = 1;
+  uint32 event_type_id = 2;
+  uint64 timestamp = 3;
+  uint32 severity = 4;
+  
+  // Why it was flagged
+  string detection_reason = 5;
+  double anomaly_score = 6;
+  
+  // Full event data (compressed)
+  bytes compressed_event = 7;
+  
+  string agent_id = 8;
+}
+
+// EdgeHeartbeat for connection health
+message EdgeHeartbeat {
+  string agent_id = 1;
+  uint64 timestamp = 2;
+  
+  // Agent stats
+  uint64 events_aggregated = 3;
+  uint64 summaries_sent = 4;
+  uint64 anomalies_sent = 5;
+  double memory_usage_mb = 6;
+  double cpu_usage_percent = 7;
+  
+  // Buffer status
+  uint32 buffer_size = 8;
+  bool buffer_full = 9;
+}
+
+// Server response with configuration updates
+message ServerResponse {
+  bool accepted = 1;
+  string message = 2;
+  
+  // Config updates (optional)
+  uint32 new_window_seconds = 3;
+  double new_anomaly_threshold = 4;
+  
+  // Model update (tiny model bytes)
+  bytes model_update = 5;
+}
+
+// Batch of summaries for efficiency
+message SummaryBatch {
+  string agent_id = 1;
+  uint64 batch_timestamp = 2;
+  repeated EventSummary summaries = 3;
+  repeated AnomalyEvent anomalies = 4;
+}
+
+// gRPC Service
+service TelemetryService {
+  // Client streaming: edge agent sends summaries continuously
+  rpc StreamSummaries(stream SummaryBatch) returns (ServerResponse);
+  
+  // Unary: single summary upload (for low-latency anomalies)
+  rpc UploadAnomaly(AnomalyEvent) returns (ServerResponse);
+  
+  // Bidirectional: heartbeat + config updates
+  rpc Heartbeat(stream EdgeHeartbeat) returns (stream ServerResponse);
+}
+
+// Event type registry (cloud manages, edge caches)
+message EventTypeRegistry {
+  message EventType {
+    uint32 id = 1;
+    string name = 2;
+    uint32 default_severity = 3;
+  }
+  repeated EventType types = 1;
+  uint64 version = 2;
+}

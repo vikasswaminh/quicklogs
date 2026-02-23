@@ -1,0 +1,20 @@
+{"timestamp": "2026-02-23T08:00:00Z", "identity": "user1@example.com", "event_type": "login_success", "severity": "info", "metadata": {"ip": "192.168.1.100", "location": "office"}}
+{"timestamp": "2026-02-23T08:00:01Z", "identity": "user1@example.com", "event_type": "login_success", "severity": "info", "metadata": {"ip": "192.168.1.100", "location": "office"}}
+{"timestamp": "2026-02-23T08:00:02Z", "identity": "user1@example.com", "event_type": "login_success", "severity": "info", "metadata": {"ip": "192.168.1.100", "location": "office"}}
+{"timestamp": "2026-02-23T08:00:03Z", "identity": "user1@example.com", "event_type": "file_access", "severity": "low", "metadata": {"file": "/docs/report.pdf", "action": "read"}}
+{"timestamp": "2026-02-23T08:00:04Z", "identity": "user2@example.com", "event_type": "login_success", "severity": "info", "metadata": {"ip": "192.168.1.101", "location": "office"}}
+{"timestamp": "2026-02-23T08:00:05Z", "identity": "user2@example.com", "event_type": "db_query", "severity": "low", "metadata": {"table": "customers", "rows": 100}}
+{"timestamp": "2026-02-23T08:00:06Z", "identity": "attacker@external.com", "event_type": "login_failure", "severity": "medium", "metadata": {"ip": "10.0.0.5", "reason": "invalid_password"}}
+{"timestamp": "2026-02-23T08:00:07Z", "identity": "attacker@external.com", "event_type": "login_failure", "severity": "medium", "metadata": {"ip": "10.0.0.5", "reason": "invalid_password"}}
+{"timestamp": "2026-02-23T08:00:08Z", "identity": "attacker@external.com", "event_type": "login_failure", "severity": "high", "metadata": {"ip": "10.0.0.5", "reason": "invalid_password"}}
+{"timestamp": "2026-02-23T08:00:09Z", "identity": "attacker@external.com", "event_type": "login_failure", "severity": "high", "metadata": {"ip": "10.0.0.5", "reason": "account_locked"}}
+{"timestamp": "2026-02-23T08:00:10Z", "identity": "admin@example.com", "event_type": "privilege_escalation", "severity": "critical", "metadata": {"from": "user", "to": "admin", "method": "sudo"}}
+{"timestamp": "2026-02-23T08:00:11Z", "identity": "user3@example.com", "event_type": "api_request", "severity": "low", "metadata": {"endpoint": "/api/v1/data", "method": "GET"}}
+{"timestamp": "2026-02-23T08:00:12Z", "identity": "user3@example.com", "event_type": "api_request", "severity": "low", "metadata": {"endpoint": "/api/v1/data", "method": "GET"}}
+{"timestamp": "2026-02-23T08:00:13Z", "identity": "user3@example.com", "event_type": "api_request", "severity": "low", "metadata": {"endpoint": "/api/v1/data", "method": "POST"}}
+{"timestamp": "2026-02-23T08:00:14Z", "identity": "user4@example.com", "event_type": "logout", "severity": "info", "metadata": {"session_duration": 3600}}
+{"timestamp": "2026-02-23T08:00:15Z", "identity": "service-account", "event_type": "health_check", "severity": "info", "metadata": {"status": "ok"}}
+{"timestamp": "2026-02-23T08:00:16Z", "identity": "user5@example.com", "event_type": "file_access", "severity": "medium", "metadata": {"file": "/sensitive/data.xlsx", "action": "write"}}
+{"timestamp": "2026-02-23T08:00:17Z", "identity": "user5@example.com", "event_type": "file_access", "severity": "medium", "metadata": {"file": "/sensitive/data.xlsx", "action": "write"}}
+{"timestamp": "2026-02-23T08:00:18Z", "identity": "user5@example.com", "event_type": "file_access", "severity": "high", "metadata": {"file": "/sensitive/data.xlsx", "action": "delete"}}
+{"timestamp": "2026-02-23T08:00:19Z", "identity": "user6@example.com", "event_type": "login_success", "severity": "info", "metadata": {"ip": "192.168.1.102", "location": "remote"}}

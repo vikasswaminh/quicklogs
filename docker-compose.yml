@@ -1,0 +1,118 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: edgeai-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-edgeai}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-edgeai_secret}
+      POSTGRES_DB: ${DB_NAME:-edgeai}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-edgeai} -d ${DB_NAME:-edgeai}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - edgeai-network
+
+  # Cloud Server (Receives aggregated data from edge agents)
+  cloud-server:
+    build:
+      context: .
+      dockerfile: docker/cloud-server.Dockerfile
+    container_name: edgeai-cloud
+    restart: unless-stopped
+    environment:
+      RUST_LOG: info
+      DATABASE__URL: postgres://${DB_USER:-edgeai}:${DB_PASSWORD:-edgeai_secret}@postgres:5432/${DB_NAME:-edgeai}
+      HTTP_PORT: 8080
+      GRPC_PORT: 50051
+    ports:
+      - "8080:8080"
+      - "50051:50051"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - edgeai-network
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Edge Agent (Runs on same VM for MVP - Phase 1)
+  edge-agent:
+    build:
+      context: .
+      dockerfile: docker/edge-agent.Dockerfile
+    container_name: edgeai-agent
+    restart: unless-stopped
+    environment:
+      RUST_LOG: info
+      AGENT_ID: agent-local-mvp
+      CLOUD_ENDPOINT: http://cloud-server:50051
+      WINDOW_SECONDS: 60
+      ANOMALY_THRESHOLD: 70.0
+    volumes:
+      - ./test-data:/data:ro
+      - agent_buffer:/var/lib/edgeai
+    depends_on:
+      - cloud-server
+    networks:
+      - edgeai-network
+    command: ["--test-file", "/data/test-events.jsonl"]
+
+  # React Frontend Dashboard
+  dashboard:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: edgeai-dashboard
+    restart: unless-stopped
+    environment:
+      VITE_API_URL: http://localhost:8080
+    ports:
+      - "3000:80"
+    depends_on:
+      - cloud-server
+    networks:
+      - edgeai-network
+
+  # Nginx Reverse Proxy (Optional - for production)
+  nginx:
+    image: nginx:alpine
+    container_name: edgeai-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - cloud-server
+      - dashboard
+    networks:
+      - edgeai-network
+    profiles:
+      - production
+
+volumes:
+  postgres_data:
+    driver: local
+  agent_buffer:
+    driver: local
+
+networks:
+  edgeai-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

@@ -1,0 +1,70 @@
+[package]
+name = "edgeai-telemetry"
+version = "0.1.0"
+edition = "2021"
+authors = ["EdgeAI Team <team@edgeai.io>"]
+description = "EdgeAI Telemetry MVP - SIEM with AI Event Compression"
+license = "MIT"
+repository = "https://github.com/edgeai/telemetry"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 0
+debug = true
+
+[dependencies]
+# Web Framework
+axum = { version = "0.7.4", features = ["ws", "macros", "multipart"] }
+tokio = { version = "1.35", features = ["full"] }
+tower = { version = "0.4", features = ["full"] }
+tower-http = { version = "0.5", features = ["cors", "trace", "fs", "compression", "timeout"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Database
+sqlx = { version = "0.7.3", features = ["runtime-tokio-rustls", "postgres", "uuid", "chrono", "json", "migrate", "macros"] }
+
+# Auth
+jsonwebtoken = "9.2"
+argon2 = "0.5"
+rand = "0.8"
+
+# Validation
+validator = { version = "0.16", features = ["derive"] }
+
+# Observability
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json", "fmt"] }
+opentelemetry = "0.21"
+
+# Utilities
+uuid = { version = "1.6", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+config = "0.14"
+dotenvy = "0.15"
+once_cell = "1.19"
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Async Utilities
+futures = "0.3"
+tokio-stream = "0.1"
+dashmap = "5.5"
+
+# Graph Processing
+petgraph = "0.6"
+
+# Metrics (Prometheus)
+prometheus = "0.13"
+
+[dev-dependencies]
+reqwest = { version = "0.11", features = ["json"] }
+tokio-test = "0.4"
