@@ -1,3 +1,32 @@
+<div align="center">
+
+# 📊 QuickLogs — Edge-First SIEM
+
+### Open-source SIEM with 98% cost reduction vs Splunk — Rust + ClickHouse + ML log summarization
+
+**Enterprise security monitoring at 1/50th the cost. Edge aggregation + 99% data compression means a $18,000/mo Splunk workload runs for $367/mo.**
+
+[![Cybersecurity](https://img.shields.io/badge/Cybersecurity-SOC%20Analyst-FF0040?style=for-the-badge)](https://www.networkershome.com/best-cybersecurity-course-in-bangalore/)
+[![SIEM](https://img.shields.io/badge/SIEM-Splunk%20Alternative-1F4FD8?style=for-the-badge)](https://www.networkershome.com/best-cybersecurity-course-in-bangalore/)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green?style=for-the-badge)](LICENSE)
+[![Built by Networkers Home](https://img.shields.io/badge/Built%20by-Networkers%20Home-000000?style=for-the-badge)](https://www.networkershome.com/)
+
+</div>
+
+---
+
+## 🏛️ Built by Networkers Home
+
+QuickLogs was built by **[Networkers Home](https://www.networkershome.com/)** — India's leading Cisco + cybersecurity training institute (Bengaluru, since 2005). It's the same SIEM stack our students learn in the [Cybersecurity Pro](https://www.networkershome.com/best-cybersecurity-course-in-bangalore/) program — and used by our 4-month paid SOC internship cohort to triage real customer logs.
+
+> The reason most SOC analyst training stops at "watch Splunk demos" is cost. **QuickLogs is the open-source SIEM Networkers Home uses to give every student real hands-on time on log analysis without burning a $50K Splunk POC budget.**
+> [Book a demo class →](https://www.networkershome.com/networkers-home-demo-class/)
+
+**Compare top cybersecurity institutes:**
+[Top 10 Cybersecurity India](https://www.networkershome.com/top-10-cybersecurity-training-institutes-india-2026/) · [Top 10 SOC Analyst Bangalore](https://www.networkershome.com/best-cybersecurity-course-in-bangalore/) · [Top 10 Cloud Security India](https://www.networkershome.com/top-10-cloud-security-training-institutes-india-2026/)
+
+---
+
 # EdgeAI Telemetry - Edge-First SIEM
 
 **Enterprise-grade security monitoring with 98% cost reduction through edge aggregation and 99% data compression**
